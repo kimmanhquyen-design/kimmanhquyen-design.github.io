@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đồ Quyền hay mặc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf8f6,#110e0c);--card:light-dark(#fff,#1a1613);--ink:light-dark(#17120f,#f3ece6);--mut:light-dark(#857970,#9c9087);--line:light-dark(#ece6e1,#2a2420);--btn:light-dark(#17120f,#f3ece6);--btnI:light-dark(#fff,#17120f);--top:#17110d;--acc:#ee4d2d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:120px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.in{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+/* đầu trang */
+.hero{background:radial-gradient(120% 90% at 50% 0%,#3a2a20 0%,var(--top) 62%);color:#f6eee8;text-align:center;padding:max(44px,env(safe-area-inset-top)) 0 40px}
+.av{width:clamp(104px,26vw,132px);aspect-ratio:1;margin:0 auto 18px;border-radius:50%;overflow:hidden;background:#2b2019;display:grid;place-items:center;font-weight:800;font-size:34px;color:#f6eee8;box-shadow:0 0 0 4px var(--top),0 0 0 5px #ffffff38,0 18px 40px #0008}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+h1{display:inline-flex;align-items:center;gap:10px;font-size:clamp(30px,7vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0}
+h1 svg{width:.62em;height:.62em;flex:none}
+.tag{color:#d9c8bc;margin:12px auto 22px;max-width:30em;font-size:16px}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:0 0 24px;font-size:14px;color:#c9b8ac}
+.meta b{color:#fff;font-weight:700}
+.meta span{display:inline-flex;align-items:center;gap:5px}.meta .st{font-style:normal;color:#ffb800;letter-spacing:1px;font-size:13px}
+.soc{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.soc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff2e;text-decoration:none;font-size:14.5px;font-weight:600;color:#f6eee8}
+.soc a:hover{background:#ffffff22}
+.soc svg{width:17px;height:17px}
+
+/* đầu trang xếp kiểu hồ sơ TikTok: tên, @, số liệu bên trái, ảnh đại diện bên phải; tiểu sử và nút trải ngang */
+.hero{text-align:left}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(12px,4vw,32px);align-items:start;max-width:760px;margin:0 auto}
+.pfL{display:contents}
+.pf h1{grid-column:1;grid-row:1;font-size:clamp(21px,6vw,44px);white-space:nowrap;gap:.25em}
+.hd{grid-column:1;grid-row:2;margin:4px 0 0;color:#a8998e;font-size:clamp(14px,3.8vw,18px);font-weight:500}
+.stats{grid-column:1;grid-row:3;display:flex;gap:clamp(16px,5vw,44px);margin:16px 0 0;white-space:nowrap}
+.stats b{display:flex;align-items:center;gap:3px;font-size:clamp(19px,5.2vw,30px);font-weight:800;line-height:1.1;color:#fff}
+.stats span{display:block;color:#a8998e;font-size:clamp(13px,3.4vw,15px);margin-top:2px}
+.stats .st{font-style:normal;color:#ffb800;font-size:.8em}
+.pf .av{grid-column:2;grid-row:1/4;align-self:center;width:clamp(84px,23vw,150px);margin:0}
+.pf .tag{grid-column:1/-1;margin:18px 0 16px;max-width:none;color:#e6d9cf}
+.pf .soc{grid-column:1/-1;justify-content:flex-start}
+/* thanh lọc */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.row{display:flex;gap:12px;align-items:center;padding-top:12px}
+.srch{position:relative;flex:1}
+.srch input{width:100%;font:inherit;font-size:16px;min-height:46px;padding:0 44px 0 44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.srch input::placeholder{color:var(--mut)}
+.srch input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.srch>svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut)}
+#clr{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnI)}
+.chips small{font-weight:500;opacity:.55;margin-left:6px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* danh sách */
+main{padding:28px 0 56px}
+.sec{margin-bottom:44px}
+.sec h2{font-size:clamp(22px,4vw,28px);letter-spacing:-.01em;font-weight:800;margin:0 0 16px;display:flex;align-items:baseline;gap:10px}
+.sec h2 span{font-size:14px;font-weight:500;color:var(--mut);letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}}
+.it{display:flex;flex-direction:column}
+.ph{display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .ic{width:100%;height:100%;display:grid;place-items:center}
+.ph .ic svg{width:44%;height:44%}
+.br{font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 2px}
+.t{font-size:15.5px;font-weight:600;line-height:1.35;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.act{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+.buy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:10px;background:var(--btn);color:var(--btnI);text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}
+.buy i{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.cp{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.cp svg{width:18px;height:18px}
+.cp.ok{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:520px){.lg{display:none}.buy{font-size:14px}.act{grid-template-columns:minmax(0,1fr) 44px;gap:6px}.grid{gap:22px 12px}}
+.none{display:none;text-align:center;color:var(--mut);padding:40px 0}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:26px 0 max(30px,env(safe-area-inset-bottom))}
+footer b{color:var(--ink)}
+#top{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:0;background:var(--btn);color:var(--btnI);display:none;place-items:center;cursor:pointer;box-shadow:0 6px 18px #0004;z-index:6}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#17120f;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;z-index:7}
+#toast.on{opacity:1}
+@media(hover:hover){.ph img{transition:transform .35s}.it:hover .ph img{transform:scale(1.03)}.buy:hover{opacity:.88}}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){#toast{transition:opacity .2s}}
+/* hiệu ứng động */
+.hero{position:relative;overflow:hidden}
+.hero>.in{position:relative}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--ho,0);transition:opacity .5s;background:radial-gradient(460px circle at var(--mx,50%) var(--my,0%),#ee4d2d38,#ee4d2d10 40%,transparent 65%)}
+.ph{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ .it.rv{opacity:0;transform:translateY(22px)}
+ .it.rv.show{opacity:1;transform:none;transition:opacity .55s ease-out,transform .55s cubic-bezier(.2,.8,.2,1)}
+ .chips button{transition:transform .2s,background .2s}
+ .chips button:active{transform:scale(.95)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .av{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+ .grid{perspective:1000px}
+ .ph{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .4s;will-change:transform}
+ .it.tilt .ph{transition:transform .12s ease-out,box-shadow .3s;box-shadow:0 26px 44px -20px #000b}
+ .ph::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(280px circle at var(--gx,50%) var(--gy,50%),#ffffff55,transparent 55%);mix-blend-mode:soft-light}
+ .it.tilt .ph::after{opacity:1}
+ .it:hover .ph img{transform:scale(1.06)}
+ .buy{transition:transform .2s,opacity .2s}.buy:hover{transform:translateY(-2px)}
+ .chips button:hover{transform:translateY(-2px)}
+ .soc a{transition:transform .2s,background .2s}.soc a:hover{transform:translateY(-2px)}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="in">
+<div class="pf">
+<div class="pfL">
+<h1>Kim Mạnh Quyền<svg viewBox="0 0 24 24" role="img" aria-label="Tài khoản đã xác minh"><path fill="#1d9bf0" d="M22.5 12.5c0-1.6-.9-2.9-2.2-3.6.5-1.4.2-3-.8-4.1-1.1-1-2.7-1.3-4.1-.8-.6-1.3-2-2.2-3.6-2.2s-2.9.9-3.6 2.2c-1.4-.5-3-.2-4.1.8-1 1.1-1.3 2.7-.8 4.1-1.3.7-2.2 2-2.2 3.6s.9 2.9 2.2 3.6c-.5 1.4-.2 3 .8 4.1 1.1 1 2.7 1.3 4.1.8.7 1.3 2 2.2 3.6 2.2s2.9-.9 3.6-2.2c1.4.5 3 .2 4.1-.8 1-1.1 1.3-2.7.8-4.1 1.3-.7 2.2-2 2.2-3.6z"/><path fill="#fff" d="M10.6 16.6 6.9 12.9l1.5-1.5 2.2 2.2 5-5 1.5 1.5z"/></svg></h1>
+<p class="hd">@kimquyenreview</p>
+<div class="stats" id="meta"></div>
+<p class="tag">Trang dành riêng cho anh em săn deal mua đồ trên Shopee.</p>
+<div class="soc">
+<a href="https://www.tiktok.com/@kimquyenreview" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>TikTok</a>
+<a href="https://www.facebook.com/kimmanhquyenofficial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>Facebook</a>
+</div>
+</div>
+<div class="av" id="av">KQ</div>
+</div>
+</div>
+</header>
+<div class="bar">
+<div class="in">
+<div class="row"><label class="srch" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input id="q" type="search" placeholder="Tìm áo da, len, Dyaci, quần nỉ…" autocomplete="off" aria-label="Tìm sản phẩm"><button type="button" id="clr" aria-label="Xoá tìm kiếm">×</button></label></div>
+<div class="chips" id="chips" role="toolbar" aria-label="Lọc theo loại"></div>
+</div>
+</div>
+<main class="in" id="list" tabindex="-1"></main>
+<p class="in none" id="none">Không thấy món nào khớp. Thử gõ ngắn hơn, ví dụ "len" hoặc "da".</p>
+<footer><div class="in"><b>Kim Mạnh Quyền</b> · Link mua hàng trên Shopee là link tiếp thị liên kết. Giá và voucher thay đổi theo thời điểm, xem giá chính xác trên Shopee.</div></footer>
+<button type="button" id="top" aria-label="Lên đầu trang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const C={
+ khoac:{t:"Áo khoác",bg:"#f3e3cc",fg:"#a8763a",p:'<path d="M20 10q12-4 24 0l12 8-4 20-5-2v24H17V36l-5 2-4-20z"/>'},
+ da:{t:"Áo da",bg:"#e4ddda",fg:"#2b2421",p:'<path d="M20 10q12-4 24 0l12 8-4 20-5-2v24H17V36l-5 2-4-20z"/>'},
+ len:{t:"Áo len",bg:"#fde0d8",fg:"#ee4d2d",p:'<path d="M22 10q10 7 20 0l14 10-6 22-5-2v22H19V40l-5 2-6-22z"/>'},
+ da2:{t:"Áo dạ",bg:"#f1d9dc",fg:"#7a1f2a",p:'<path d="M20 8q12-4 24 0l11 8-3 24-4-1v23H16V39l-4 1-3-24z"/>'},
+ trong:{t:"Nỉ, thun & giữ nhiệt",bg:"#e3e8f0",fg:"#3d5a80",p:'<path d="M22 8q10 6 20 0l14 10-6 22-5-2v24H19V38l-5 2-6-22z"/><path d="M26 8v6q6 4 12 0V8" fill="#fff" opacity=".35"/>'},
+ gio:{t:"Đồ gió & phượt",bg:"#dcebe6",fg:"#1e6b5c",p:'<path d="M24 14q-2-10 8-10t8 10l16 6-4 20-5-2v22H17V38l-5 2-4-20z"/><path d="M32 16v44" stroke="#fff" stroke-width="2" opacity=".6"/>'},
+ quan:{t:"Quần & set nỉ",bg:"#e6e4e2",fg:"#5f5a56",p:'<path d="M18 6h28l4 54H38l-6-34-6 34H14z"/>'}
+};
+// [tên, hãng, nhóm, mã link s.shopee.vn, có ảnh img/<mã>.jpg]
+const D=[
+["Áo khoác Xotit kẻ đỏ lót lông cừu","Xotit","khoac","4B2CowgYkP",1],
+["Áo khoác kaki Seixido","Seixido","khoac","5LEAD3FHCy",1],
+["Áo kaki thêu New Seven","New Seven","khoac","3qPMpLtGR2",1],
+["Áo jacket phối cổ da CoolCrew","CoolCrew","khoac","2Vu3Zx7XbR",1],
+["Áo jacket đen phối cổ nâu","","khoac","40irC6cqHm",1],
+["Áo phao chần bông 3 lớp","","khoac","2BH9ZMmSEB",1],
+["Áo khoác kaki xám bo hông","","khoac","6L6qWTiT5Y",1],
+["Áo hoodie nỉ bông","","khoac","8VBGXwL8a4",1],
+["Áo khoác da PU CoolCrew","CoolCrew","da","AAJQLyyJan",1],
+["Áo da PU Seixido cổ cao","Seixido","da","6q2z7uAb7g",1],
+["Áo da đen Haven","Haven","da","8po2leNFXI",1],
+["Áo da PU phối đen trắng CoolCrew","CoolCrew","da","9AQxVmy1fN",1],
+["Áo da lộn nâu form crop CoolCrew","CoolCrew","da","9KkNiZONfA",1],
+["Áo da loang cổ cao có đai","","da","3LTAxHtNBA",1],
+["Áo len nâu 1 cúc","","len","4B2DCzp4u90",1],
+["Áo cổ V lông thỏ Bufalo","Bufalo","len","20xidP8nx3",1],
+["Áo len dệt kim xám Dyaci","Dyaci","len","2qWpcrY3Fk",1],
+["Áo len lông cừu trắng Dyaci","Dyaci","len","LpUe5Ddfb",1],
+["Áo len cổ cao Dyaci, trắng và đen","Dyaci","len","2LadD7VCpc",1],
+["Áo len cardigan cổ cao CoolCrew","CoolCrew","len","6q32ZEQujd",1],
+["Áo len lông thỏ nâu CoolCrew","CoolCrew","len","gSPP2hllp",1],
+["Áo len xám 3 cúc","","len","8VBGYP8fPn",1],
+["Áo dài tay cổ V chất tăm","","len","9fNE7SH4O7",1],
+["Áo len khoá kéo cổ cao CoolCrew màu lúa chín","CoolCrew","len","8AYUhufN9e",1],
+["Áo cardigan len vặn thừng Goodmorser","Goodmorser","len","1W1am5JgXk",1],
+["Áo sweater nỉ 2 da phối cổ caro","","trong","30qKYcMWCr",1],
+["Áo giữ nhiệt lông thỏ cổ cao Pleasure","Pleasure","trong","3B9kl0p4h3",1],
+["Áo giữ nhiệt lông thỏ chữ ký cổ Buffalo","Buffalo","trong","9fNEV32njN",1],
+["Áo thun clean fit bản premium Nowhere","Nowhere","trong","9AQxtygdTO",1],
+["Áo polo đỏ đô logo ngôi sao","","trong","1CmykIty4",1],
+["Áo thun trắng 100% cotton","","trong","5Aut8GKtbU",1],
+["Áo dài tay thêu Winter Soldier","","trong","AKczIO6IqB",1],
+["Áo dạ ép cổ cao đen","","da2","A000AeRVcT",1],
+["Áo dạ phối tay len CoolCrew","CoolCrew","da2","7fc9Ycm8bE",1],
+["Áo khoác dạ đỏ đô Dyaci","Dyaci","da2","9V3nuQi8Bw",1],
+["Áo khoác dạ 2 lớp Seixido","Seixido","da2","4VfCLG4Zyu",1],
+["Áo khoác dạ 2 lớp Goodmorser cổ bé","Goodmorser","da2","8fUlIwR5Nk",1],
+["Áo gió dù lót lông cáo","","gio","4LLhb0zAXc",1],
+["Áo gió mũ trùm Hàn Quốc","URBANME","gio","3g5rKZwSb1",1],
+["Áo chống nước mặc đôi","URBANME","gio","5VXVVxy5BM",1],
+["Áo đi bộ đường dài có mũ","URBANME","gio","50bEv48vr0",1],
+["Áo leo núi trượt tuyết","URBANME","gio","9KkE52epd4",1],
+["Áo gió nhiều ngăn","URBANME","gio","8pnxTwSp7g",1],
+["Áo mũ phối khối màu","","gio","gSFnSDCO9",1],
+["Quần ống rộng CoolCrew","CoolCrew","quan","7fc4zQ5KvD",1],
+["Quần nỉ 2 da Lyonr","Lyonr","quan","40in0x1bVN",1],
+["Quần nỉ 2 da ống rộng Oven","Oven","quan","3LTAa0NxUP",1],
+["Quần nỉ 2 da bo gấu","","quan","7fc9jrE8h4",1],
+["Set nỉ 2 da","","quan","40in1aErQI",1],
+["Set nỉ thể thao áo + quần","","quan","80F08Bp0Yz",1]
+];
+const $=id=>document.getElementById(id);
+const url=c=>"https://s.shopee.vn/"+c;
+const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/gi,"d").toLowerCase();
+const cpI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>';
+const pic=r=>r[4]?`<img src="img/${r[3]}.jpg" alt="${r[0]}" loading="lazy" width="480" height="600">`:`<div class="ic" style="background:${C[r[2]].bg}"><svg viewBox="0 0 64 64" fill="${C[r[2]].fg}" aria-hidden="true">${C[r[2]].p}</svg></div>`;
+const card=r=>`<article class="it"><a class="ph" href="${url(r[3])}" target="_blank" rel="noopener" aria-label="${r[0]}">${pic(r)}</a><p class="br">${r[1]||C[r[2]].t}</p><p class="t">${r[0]}</p><div class="act"><a class="buy" href="${url(r[3])}" target="_blank" rel="noopener"><i></i><span class="lg">Mua trên </span>Shopee</a><button type="button" class="cp" data-c="${r[3]}" aria-label="Copy link ${r[0]}">${cpI}</button></div></article>`;
+const keys=Object.keys(C);
+let cat="all";
+const av=new Image();av.alt="Kim Mạnh Quyền";av.onload=()=>{$("av").textContent="";$("av").append(av)};av.src="img/avatar.jpg";
+// số liệu anh Quyền đưa ngày 14/12/2026
+$("meta").innerHTML=`<div><b>59,2K</b><span>Follower</span></div><div><b>200K+</b><span>Đơn hàng</span></div><div><b>5/5<i class="st" aria-hidden="true">★</i></b><span>Đánh giá</span></div>`;
+$("chips").innerHTML=`<button type="button" data-k="all" aria-pressed="true">Tất cả<small>${D.length}</small></button>`+keys.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${C[k].t}<small>${D.filter(r=>r[2]==k).length}</small></button>`).join("");
+function draw(){
+ const t=fold($("q").value.trim());
+ $("clr").style.display=t?"block":"none";
+ let n=0;
+ $("list").innerHTML=keys.filter(k=>cat=="all"||cat==k).map(k=>{
+  const rows=D.filter(r=>r[2]==k&&(!t||fold(r[0]+" "+r[1]+" "+C[k].t).includes(t)));
+  n+=rows.length;
+  return rows.length?`<section class="sec"><h2>${C[k].t}<span>${rows.length} món</span></h2><div class="grid">${rows.map(card).join("")}</div></section>`:"";
+ }).join("");
+ $("none").style.display=n?"none":"block";
+}
+const goList=()=>{const y=$("list").getBoundingClientRect().top+scrollY-120;if(scrollY>y)scrollTo({top:y})};
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.k;for(const x of $("chips").children)x.setAttribute("aria-pressed",x===b);draw();goList()});
+$("q").addEventListener("input",draw);
+$("clr").addEventListener("click",()=>{$("q").value="";draw();$("q").focus()});
+let tt;
+const toast=m=>{$("toast").textContent=m;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),1600)};
+$("list").addEventListener("click",async e=>{
+ const b=e.target.closest(".cp");if(!b)return;
+ try{await navigator.clipboard.writeText(url(b.dataset.c));b.classList.add("ok");toast("Đã copy link");setTimeout(()=>b.classList.remove("ok"),1500)}
+ catch(_){toast("Không copy được, bấm giữ nút Mua để copy")}
+});
+$("top").addEventListener("click",()=>scrollTo({top:0}));
+addEventListener("scroll",()=>{$("top").style.display=scrollY>900?"grid":"none"},{passive:true});
+// hiệu ứng động: nghiêng thẻ + vệt sáng theo chuột, quầng sáng đầu trang, thẻ trồi lên khi cuộn
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+const io=!calm&&"IntersectionObserver" in window?new IntersectionObserver(es=>{let k=0;for(const e of es){if(!e.isIntersecting)continue;const el=e.target;el.style.transitionDelay=(k++%6)*55+"ms";el.classList.add("show");io.unobserve(el);setTimeout(()=>{el.style.transitionDelay="";el.classList.remove("rv","show")},900+k*55)}},{rootMargin:"0px 0px -6% 0px"}):null;
+const reveal=()=>{if(!io)return;for(const el of $("list").querySelectorAll(".it")){el.classList.add("rv");io.observe(el)}};
+if(fine&&!calm){
+ const hero=document.querySelector(".hero"),avEl=$("av");let raf=0,cur=null,ev=null;
+ hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--mx",e.clientX-r.left+"px");hero.style.setProperty("--my",e.clientY-r.top+"px");hero.style.setProperty("--ho",1);const a=avEl.getBoundingClientRect(),dx=e.clientX-(a.left+a.width/2),dy=e.clientY-(a.top+a.height/2);avEl.style.transform=`translate(${Math.max(-14,Math.min(14,dx*.035))}px,${Math.max(-10,Math.min(10,dy*.05))}px) rotate(${Math.max(-6,Math.min(6,dx*.012))}deg)`});
+ hero.addEventListener("pointerleave",()=>{hero.style.setProperty("--ho",0);avEl.style.transform=""});
+ const off=it=>{if(!it)return;it.classList.remove("tilt");const p=it.querySelector(".ph");p.style.removeProperty("--rx");p.style.removeProperty("--ry")};
+ const tick=()=>{raf=0;const e=ev,it=e.target.closest&&e.target.closest(".it");if(it!==cur){off(cur);cur=it}if(!it)return;const p=it.querySelector(".ph"),r=p.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));p.style.setProperty("--ry",((x-.5)*16).toFixed(2)+"deg");p.style.setProperty("--rx",((.5-y)*12).toFixed(2)+"deg");p.style.setProperty("--gx",(x*100).toFixed(1)+"%");p.style.setProperty("--gy",(y*100).toFixed(1)+"%");it.classList.add("tilt")};
+ $("list").addEventListener("pointermove",e=>{ev=e;if(!raf)raf=requestAnimationFrame(tick)});
+ $("list").addEventListener("pointerleave",()=>{off(cur);cur=null});
+}
+const draw0=draw;draw=function(){draw0();reveal()};
+draw();
+}
+</script>
+</body>
+</html>
