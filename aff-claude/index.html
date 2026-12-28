@@ -89,6 +89,13 @@ mark{background:none;color:var(--gold2);font-weight:500}
 .het{margin-top:52px;padding-top:28px;border-top:1px solid var(--line);max-width:64ch}
 .het h3{font-size:21px;margin-bottom:8px}
 
+#chuyen{border-top:1px solid var(--line)}
+#chuyen .cb>div>p{color:var(--mute);margin-top:12px;max-width:44ch}
+#chuyen .btn{margin-top:22px}
+#chuyen ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);counter-reset:b}
+#chuyen li{counter-increment:b;position:relative;padding-left:44px}
+#chuyen li::before{content:counter(b);position:absolute;left:0;top:14px;width:28px;height:28px;border-radius:50%;border:1px solid #6d5c39;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--gold2)}
+#chuyen .them{font-size:15px}
 .lop{background:var(--panel);border-block:1px solid var(--line)}
 .lop .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,88px);align-items:start}
 .lop .mo-ta>p{margin-top:16px;max-width:56ch}
@@ -254,6 +261,25 @@ Với mỗi câu có vấn đề, viết lại một câu an toàn hơn.</pre><d
 <div class="het">
 <h3>Quay xong thì sao?</h3>
 <p>Đừng nhờ Claude đoán clip nào sẽ nổ, nó không biết đâu. Bạn quay 2 đến 3 hook cho cùng một món, đăng lên, rồi xem hook nào giữ người xem tốt hơn. Lần sau dán kết quả đó vào câu lệnh 2.</p>
+</div>
+</div></section>
+
+<section id="chuyen"><div class="wrap cb">
+<div>
+<h2>Chuyển video iPhone và máy tính Windows</h2>
+<p>Skill Claude mình đóng gói từ cách mình đang dùng. Đi qua wifi nhà, không cần dây, không bị nén. Miễn phí.</p>
+<a class="btn main" href="chuyen-video-iphone-pc.zip" download>Tải bộ chuyển video</a>
+<p class="them">Bản đầu tiên, kẹt chỗ nào thì nhắn mình. Dùng MacBook thì không cần bộ này, AirDrop là được.</p>
+</div>
+<div>
+<ol>
+<li><b>Giải nén, bấm đúp CAI-DAT.bat.</b> Windows hỏi quyền thì bấm Yes, rồi tự đặt một mật khẩu riêng cho iPhone.</li>
+<li><b>Nối iPhone một lần.</b> Mở app Tệp, bấm nút ba chấm, chọn Kết nối với máy chủ, gõ dòng smb:// hiện trên máy tính.</li>
+<li><b>iPhone sang máy tính:</b> trong app Ảnh chọn video, Chia sẻ, Lưu vào Tệp, chọn thư mục iPhone.</li>
+<li><b>Máy tính sang iPhone:</b> chép video vào thư mục SANG IPHONE, rồi mở app Tệp trên iPhone, Chia sẻ, Lưu video.</li>
+</ol>
+<p class="them mute" style="margin-top:16px">Bộ này tạo một thư mục chia sẻ, một tài khoản Windows riêng không có quyền quản trị, và mở tường lửa trong mạng nhà. Chỉ cài ở mạng nhà bạn. Không thích nữa thì bấm GO-CAI-DAT.bat, video vẫn còn.</p>
+<p class="them mute" style="margin-top:10px">Có Claude Code thì chép thư mục vừa giải nén vào .claude\skills, rồi nhắn "kiểm tra giúp mình bộ chuyển video iPhone".</p>
 </div>
 </div></section>
 
