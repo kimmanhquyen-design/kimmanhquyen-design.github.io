@@ -2,58 +2,176 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5 câu lệnh Claude cho người làm affiliate</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 câu lệnh Claude cho người làm affiliate | Kim Mạnh Quyền</title>
+<meta name="description" content="Từ một sản phẩm ra hook, kịch bản và caption. Miễn phí, chép là dùng được.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kimmanhquyen-design.github.io/aff-claude/">
+<meta property="og:title" content="5 câu lệnh Claude cho người làm affiliate">
+<meta property="og:description" content="Từ một sản phẩm ra hook, kịch bản và caption. Miễn phí, chép là dùng được.">
+<meta property="og:image" content="https://kimmanhquyen-design.github.io/img/chia-se.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/avatar.webp">
+<link rel="preload" as="image" href="../img/ban-lam-viec.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0c;--gold:#d9b46a;--ink:#f4efe6;--line:#2f2b25;--mute:#b9b0a1;--panel:#171614}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
-main{max-width:680px;margin:0 auto;padding:48px 20px 72px}
-h1{font-weight:800;font-size:clamp(30px,8vw,44px);line-height:1.18;margin:0 0 16px;text-wrap:balance}
-h2{font-weight:800;font-size:23px;line-height:1.3;margin:52px 0 8px}
-p{margin:0 0 14px}.mute{color:var(--mute)}
-ul{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
-.lenh{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
-pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:16px}
-button{display:block;width:100%;min-height:52px;border:0;background:var(--gold);color:#17130a;font:600 17px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
-a{color:var(--gold)}
-.lop{margin-top:64px;padding-top:12px;border-top:1px solid var(--line)}
-.lop h2{font-size:clamp(26px,7vw,34px);margin-top:36px;text-wrap:balance}
-h3{font-size:18px;font-weight:600;margin:26px 0 6px}
-label{display:block;font-weight:600;margin:18px 0 6px}
-input,select{width:100%;min-height:52px;padding:12px 14px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid #6b6252;border-radius:10px}
-input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-form button,.nut{border-radius:10px;margin-top:22px}
-.nut{display:flex;align-items:center;justify-content:center;min-height:52px;background:var(--gold);color:#17130a;font-weight:600;text-decoration:none}
-#xong{margin-top:28px}#loi{color:#ffb4a3;margin:14px 0 0}
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#171614;--line:#2f2b25;--ink:#f4efe6;--mute:#b9b0a1;--gold:#d9b46a;--gold2:#f3d99a;--ease:cubic-bezier(.16,1,.3,1);accent-color:var(--gold);scrollbar-color:#4a4336 var(--bg)}
+*{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+::selection{background:var(--gold);color:#1a1408}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+h3:focus,#xong:focus{outline:none}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{text-wrap:balance;font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.22;letter-spacing:-.02em}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(20px,4vw)}
+.ar{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 24px;border-radius:999px;font-weight:700;background:none;border:1px solid #6d5c39;color:var(--gold2);transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--gold2)}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.btn.main:hover{background:var(--gold2);border-color:var(--gold2)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+nav a{display:flex;align-items:center;min-height:44px;font-size:15px;white-space:nowrap}
+nav .ten{margin-right:auto;font-weight:700;font-size:16px}
+nav .nb{color:var(--gold2);font-weight:700}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:1;display:flex;align-items:center;min-height:min(600px,calc(100svh - 60px))}
+.chu{width:min(100%,540px);padding-block:64px}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.16;letter-spacing:-.03em}
+.chu p{margin-top:18px;font-size:18px;max-width:44ch}
+.chu .phu{color:var(--mute);font-size:16px;margin-top:10px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cta .btn:not(.main){background:var(--bg)}
+.anh{position:absolute;inset:0 0 0 auto;width:min(58%,900px)}
+.anh img{width:100%;height:100%;object-fit:cover;object-position:35% 40%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+
+section{padding-block:clamp(52px,7vw,92px)}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px clamp(24px,6vw,80px)}
+.cb h2{font-size:clamp(26px,3vw,34px)}
+.cb ul{padding:0;list-style:none;border-top:1px solid var(--line)}
+.cb li{padding:16px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.cb b{color:var(--ink)}
+
+#lenh{padding-top:0}
+#lenh .dan{color:var(--mute);margin-top:12px;max-width:58ch}
+.khung{margin-top:28px}
+.tabs{display:none}
+.js .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:8px 0 10px;min-height:64px;color:var(--mute);font-size:13px;font-weight:500;line-height:1.4;display:flex;flex-direction:column;align-items:center;gap:4px;transition:color .2s}
+.tab:hover{color:var(--ink)}
+.so{width:28px;height:28px;border-radius:50%;border:1px solid #6d5c39;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--gold2)}
+.tab[aria-current]{color:var(--ink);border-color:var(--gold);font-weight:700}
+.tab[aria-current] .so{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.tab.da .so{font-size:0;background:#2a2418 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3d99a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.tab.da[aria-current] .so{background-color:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1408' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.buoc{padding-top:28px;scroll-margin-top:60px}
+.js .buoc:not(.mo){display:none}
+.buoc h3{font-size:clamp(23px,2.6vw,29px);line-height:1.3}
+.ghi{color:var(--mute);margin-top:6px;max-width:60ch}
+.lenh{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+pre{margin:0;padding:20px 20px 24px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:16px;line-height:1.65}
+mark{background:none;color:var(--gold2);font-weight:500}
+.thanh{position:sticky;bottom:-1px;padding:12px;border-radius:0 0 18px 18px;background:var(--panel)}
+.thanh::before{content:"";position:absolute;inset:auto 0 100%;height:28px;background:linear-gradient(transparent,var(--panel));pointer-events:none}
+.thanh .btn{width:100%}
+.dien{font-size:15px;color:var(--mute);margin-top:12px}
+.buoc>.btn{margin-top:18px;width:100%}
+.het{margin-top:52px;padding-top:28px;border-top:1px solid var(--line);max-width:64ch}
+.het h3{font-size:21px;margin-bottom:8px}
+
+.lop{background:var(--panel);border-block:1px solid var(--line)}
+.lop .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,88px);align-items:start}
+.lop .mo-ta>p{margin-top:16px;max-width:56ch}
+.hp{margin-top:26px!important}
+.hp strong{display:block;font-size:clamp(36px,4.4vw,52px);line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--gold2);font-variant-numeric:tabular-nums}
+.hp span{color:var(--mute)}
+.lop h3{font-size:20px;margin-top:30px}
+.lop ul{padding:0;list-style:none;margin-top:8px}
+.lop li{padding:12px 0 12px 34px;border-bottom:1px solid var(--line);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b46a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") 0 15px/21px no-repeat}
+.lop .mute,.mute{color:var(--mute)}
+.phieu h3{margin-top:0;font-size:24px}
+.phieu .mute{font-size:15px;margin-top:6px}
+label{display:block;font-weight:700;margin:20px 0 6px}
+input,select{width:100%;min-height:54px;padding:12px 16px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid #7a6f5c;border-radius:12px}
+select{appearance:none;padding-right:48px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3d99a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") right 14px center/22px no-repeat}
+input::placeholder{color:#a0978a}
+[aria-invalid=true]{border-color:#ff9c86}
+.loi{color:#ffb4a3;font-size:15px;margin-top:6px}
+#dk .btn{width:100%;margin-top:26px}
+#xong pre{padding:18px}
+#xong .lenh{background:var(--bg)}
+#xong .nutx{display:grid;gap:12px;margin-top:16px}
+#xong .sua{background:none;border:0;padding:12px 0;min-height:44px;margin-top:4px;color:var(--gold2);text-decoration:underline;text-underline-offset:4px}
+footer{padding-block:36px 48px;color:var(--mute);font-size:15px}
+footer a{color:var(--gold2);display:inline-flex;align-items:center;min-height:44px}
+
+@media(min-width:861px){
+.js .khung{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 clamp(28px,5vw,64px);align-items:start}
+.js .tabs{display:block;border:0;position:sticky;top:84px}
+.tab{width:100%;flex-direction:row;gap:14px;font-size:17px;min-height:56px;padding:8px 12px;border:0;border-radius:12px;margin:0}
+.tab[aria-current]{background:var(--panel)}
+.js .buoc{padding-top:4px}
+.buoc>.btn{width:auto}
+}
+@media(max-width:860px){
+.hero .wrap{display:block;min-height:0}
+.anh{position:relative;width:100%;height:min(66vw,42svh)}
+.anh img{object-position:20% 30%;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.chu{width:100%;padding-block:4px 40px}
+.cta .btn{width:100%}
+.cb,.lop .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+.js .buoc.mo{animation:vao .35s var(--ease)}@keyframes vao{from{opacity:.35;transform:translateX(12px)}}}
 </style>
+<script>document.documentElement.className='js'</script>
 </head>
-<body><main>
+<body>
+<nav aria-label="Trong trang"><div class="wrap"><a class="ten" href="../">Kim Mạnh Quyền</a><a class="nb" href="#lop">Buổi 10 người</a></div></nav>
+<main>
+<header class="hero">
+<div class="anh"><img src="../img/ban-lam-viec.webp" width="1200" height="900" alt="Quyền ngồi ở bàn làm việc, màn hình đang mở số liệu phiên live"></div>
+<div class="wrap"><div class="chu">
 <h1>5 câu lệnh Claude cho người làm affiliate</h1>
-<p>Từ một sản phẩm ra hook, kịch bản và caption. Bạn bấm chép, dán vào Claude, làm lần lượt từ 1 đến 5 trong cùng một cuộc trò chuyện.</p>
-<p class="mute">Mình là Kim Mạnh Quyền, làm affiliate 6 năm. Claude không thay được việc bạn cầm món đồ lên dùng thử đâu. Nó giúp bạn đỡ ngồi nhìn tờ giấy trắng thôi.</p>
+<p>Từ một sản phẩm ra hook, kịch bản và caption. Bấm chép, dán vào Claude, làm lần lượt từ 1 đến 5.</p>
+<p class="phu">Mình là Quyền, làm affiliate 6 năm. Claude không thay được việc bạn cầm món đồ lên dùng thử đâu. Nó giúp bạn đỡ ngồi nhìn tờ giấy trắng thôi.</p>
+<div class="cta"><a class="btn main" href="#lenh">Lấy 5 câu lệnh miễn phí</a><a class="btn" href="#lop">Buổi làm cùng Quyền</a></div>
+</div></div>
+</header>
 
-<p><a href="#lop">Muốn mình ngồi làm cùng? Xem buổi 10 người</a></p>
-
-<h2>Chuẩn bị trước</h2>
+<section><div class="wrap cb">
+<h2>Chuẩn bị 3 thứ này trước</h2>
 <ul>
-<li>Tài khoản Claude ở claude.ai, dùng trên điện thoại hay máy tính đều được. Bắt đầu bằng bản miễn phí.</li>
-<li>Chữ mô tả sản phẩm, hoặc ảnh chụp màn hình trang bán. Dán mỗi cái link thì Claude có thể không mở được.</li>
-<li>Khoảng 10 đánh giá của khách, lấy cả khen lẫn chê.</li>
+<li><b>Tài khoản Claude</b> ở claude.ai, dùng trên điện thoại hay máy tính đều được. Bắt đầu bằng bản miễn phí.</li>
+<li><b>Chữ mô tả sản phẩm</b>, hoặc ảnh chụp màn hình trang bán. Dán mỗi cái link thì Claude có thể không mở được.</li>
+<li><b>Khoảng 10 đánh giá của khách</b>, lấy cả khen lẫn chê.</li>
 </ul>
+</div></section>
 
-<h2>1. Hiểu món hàng</h2>
-<p>Phần chê quan trọng ngang phần khen. Khách đang ngại đúng chỗ đó.</p>
+<section id="lenh"><div class="wrap">
+<h2>Làm lần lượt 5 bước</h2>
+<p class="dan">Dán cả 5 câu vào cùng một cuộc trò chuyện, để Claude nhớ món hàng của bạn.</p>
+<div class="khung">
+<div class="tabs" role="group" aria-label="Chọn bước"><button type="button" class="tab" data-i="0"><span class="so">1</span><span>Món hàng</span></button><button type="button" class="tab" data-i="1"><span class="so">2</span><span>Hook</span></button><button type="button" class="tab" data-i="2"><span class="so">3</span><span>Kịch bản</span></button><button type="button" class="tab" data-i="3"><span class="so">4</span><span>Giọng</span></button><button type="button" class="tab" data-i="4"><span class="so">5</span><span>Caption</span></button></div>
+<div><article class="buoc" id="b1">
+<h3 tabindex="-1">1. Hiểu món hàng</h3>
+<p class="ghi">Phần chê quan trọng ngang phần khen. Khách đang ngại đúng chỗ đó.</p>
 <div class="lenh"><pre>Mình làm affiliate trên TikTok Shop, sắp quay clip review món này.
 
-Thông tin sản phẩm: [dán mô tả hoặc gửi ảnh chụp]
-Giá: [giá đang bán]
-Đánh giá của khách: [dán khoảng 10 đánh giá, cả khen lẫn chê]
-Mình đã dùng thử và thấy: [viết vài dòng thật của bạn, chưa dùng thì ghi "chưa dùng"]
+Thông tin sản phẩm: <mark>[dán mô tả hoặc gửi ảnh chụp]</mark>
+Giá: <mark>[giá đang bán]</mark>
+Đánh giá của khách: <mark>[dán khoảng 10 đánh giá, cả khen lẫn chê]</mark>
+Mình đã dùng thử và thấy: <mark>[viết vài dòng thật của bạn, chưa dùng thì ghi "chưa dùng"]</mark>
 
 Bạn trả lời ngắn gọn giúp mình:
 1. Ai là người dễ mua món này nhất, họ đang khó chịu chuyện gì?
@@ -61,9 +179,12 @@ Bạn trả lời ngắn gọn giúp mình:
 3. Ba điều khiến họ ngại, và câu trả lời thật thà cho từng điều.
 4. Cảnh quay nào chứng minh được món này tốt mà không cần nói?
 
-Chỉ dùng thông tin mình đưa. Chỗ nào thiếu thì hỏi lại, đừng tự đoán.</pre><button type="button">Chép câu lệnh 1</button></div>
-
-<h2>2. Viết 10 câu hook</h2>
+Chỉ dùng thông tin mình đưa. Chỗ nào thiếu thì hỏi lại, đừng tự đoán.</pre><div class="thanh"><button type="button" class="btn main chep">Chép câu lệnh 1</button></div></div>
+<p class="dien">Chỗ <mark>[màu vàng]</mark> là phần bạn tự điền.</p><button type="button" class="btn sang" data-i="1">Sang bước 2 <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</article>
+<article class="buoc" id="b2">
+<h3 tabindex="-1">2. Viết 10 câu hook</h3>
+<p class="ghi">Dán tiếp vào cùng cuộc trò chuyện, không cần sửa gì.</p>
 <div class="lenh"><pre>Dựa vào phần trên, viết 10 câu mở đầu cho clip, mỗi câu nói trong khoảng 3 giây.
 
 Chia đều 5 kiểu, mỗi kiểu 2 câu:
@@ -77,32 +198,40 @@ Mỗi câu ghi đủ: lời nói, hình trong khung đầu tiên, chữ trên m�
 
 Viết như người Việt nói chuyện hàng ngày. Không dùng "bạn có biết", "siêu phẩm", "không thể bỏ lỡ". Không bịa trải nghiệm hay con số.
 
-Cuối cùng chọn 3 câu nên quay trước và nói vì sao.</pre><button type="button">Chép câu lệnh 2</button></div>
-
-<h2>3. Viết kịch bản</h2>
-<div class="lenh"><pre>Lấy câu hook số [số], viết kịch bản clip khoảng [45 giây].
+Cuối cùng chọn 3 câu nên quay trước và nói vì sao.</pre><div class="thanh"><button type="button" class="btn main chep">Chép câu lệnh 2</button></div></div>
+<button type="button" class="btn sang" data-i="2">Sang bước 3 <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</article>
+<article class="buoc" id="b3">
+<h3 tabindex="-1">3. Viết kịch bản</h3>
+<p class="ghi">Chọn một câu hook bạn thích rồi điền số của nó vào.</p>
+<div class="lenh"><pre>Lấy câu hook số <mark>[số]</mark>, viết kịch bản clip khoảng <mark>[45 giây]</mark>.
 
 Trình bày thành bảng 3 cột: thời gian, lời nói, cảnh quay.
 
 Yêu cầu:
-- Một mình mình quay được bằng điện thoại, ở [nơi bạn quay]
+- Một mình mình quay được bằng điện thoại, ở <mark>[nơi bạn quay]</mark>
 - Mỗi câu nói ngắn, đọc một hơi là hết
 - Có một đoạn cho xem món hàng dùng thật
 - Có nhắc một điểm chưa tốt hoặc nói rõ ai không nên mua
 - Kết bằng đúng một lời mời xem giỏ hàng
 
-Chỗ nào cần trải nghiệm thật của mình thì để trong ngoặc vuông cho mình tự điền.</pre><button type="button">Chép câu lệnh 3</button></div>
-
-<h2>4. Sửa cho ra giọng của bạn</h2>
-<p>Bước này nhiều người bỏ qua, nên clip của ai nghe cũng giống nhau. Bạn mở một clip cũ của mình, chép lại lời nói rồi dán vào.</p>
+Chỗ nào cần trải nghiệm thật của mình thì để trong ngoặc vuông cho mình tự điền.</pre><div class="thanh"><button type="button" class="btn main chep">Chép câu lệnh 3</button></div></div>
+<p class="dien">Chỗ <mark>[màu vàng]</mark> là phần bạn tự điền.</p><button type="button" class="btn sang" data-i="3">Sang bước 4 <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</article>
+<article class="buoc" id="b4">
+<h3 tabindex="-1">4. Sửa cho ra giọng của bạn</h3>
+<p class="ghi">Bước này nhiều người bỏ qua, nên clip của ai nghe cũng giống nhau. Mở một clip cũ của bạn, chép lại lời nói rồi dán vào.</p>
 <div class="lenh"><pre>Đây là lời mình nói thật trong một clip cũ:
-[dán lời nói của bạn, càng nguyên văn càng tốt]
+<mark>[dán lời nói của bạn, càng nguyên văn càng tốt]</mark>
 
 Đọc cách mình xưng hô, từ mình hay dùng, câu dài hay ngắn. Rồi viết lại kịch bản ở trên theo đúng cách nói đó.
 
-Giữ nguyên ý và thông tin sản phẩm. Câu nào đọc lên nghe như quảng cáo thì đổi thành câu mình nói với bạn bè.</pre><button type="button">Chép câu lệnh 4</button></div>
-
-<h2>5. Caption và soát lỗi</h2>
+Giữ nguyên ý và thông tin sản phẩm. Câu nào đọc lên nghe như quảng cáo thì đổi thành câu mình nói với bạn bè.</pre><div class="thanh"><button type="button" class="btn main chep">Chép câu lệnh 4</button></div></div>
+<p class="dien">Chỗ <mark>[màu vàng]</mark> là phần bạn tự điền.</p><button type="button" class="btn sang" data-i="4">Sang bước 5 <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</article>
+<article class="buoc" id="b5">
+<h3 tabindex="-1">5. Caption và soát lỗi</h3>
+<p class="ghi">Làm trước khi quay, để câu nào nói quá thì còn kịp sửa.</p>
 <div class="lenh"><pre>Làm giúp mình hai việc.
 
 Việc 1: viết 3 caption cho clip này. Mỗi caption tối đa 2 câu, có tên loại sản phẩm mà người ta hay gõ tìm, kèm 3 đến 5 hashtag đúng ngành hàng.
@@ -112,14 +241,22 @@ Việc 2: soát lại toàn bộ kịch bản và caption, liệt kê:
 - Câu nào hứa chắc kết quả, hoặc nói như thuốc chữa bệnh
 - Con số nào chưa có nguồn
 
-Với mỗi câu có vấn đề, viết lại một câu an toàn hơn.</pre><button type="button">Chép câu lệnh 5</button></div>
-
-<h2>Quay xong thì sao?</h2>
+Với mỗi câu có vấn đề, viết lại một câu an toàn hơn.</pre><div class="thanh"><button type="button" class="btn main chep">Chép câu lệnh 5</button></div></div>
+<a class="btn" href="#lop">Xem buổi làm cùng Quyền <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article>
+</div>
+</div>
+<div class="het">
+<h3>Quay xong thì sao?</h3>
 <p>Đừng nhờ Claude đoán clip nào sẽ nổ, nó không biết đâu. Bạn quay 2 đến 3 hook cho cùng một món, đăng lên, rồi xem hook nào giữ người xem tốt hơn. Lần sau dán kết quả đó vào câu lệnh 2.</p>
+</div>
+</div></section>
 
-<section class="lop" id="lop">
+<section class="lop" id="lop"><div class="wrap">
+<div class="mo-ta">
 <h2>Buổi làm cùng Quyền, tối đa 10 người</h2>
 <p>Bạn mang laptop với một sản phẩm đang định quay tới. Mình ngồi làm cùng bạn trong 3 tiếng, cài quy trình lên tài khoản Claude của bạn, theo đúng ngành hàng và cách nói của bạn.</p>
+<p class="hp"><strong id="gia"></strong><span id="lich"></span></p>
 <h3>Xong buổi bạn có</h3>
 <ul>
 <li>Quy trình nằm sẵn trong Claude của bạn, lần sau chỉ cần đưa sản phẩm mới vào.</li>
@@ -127,68 +264,92 @@ Với mỗi câu có vấn đề, viết lại một câu an toàn hơn.</pre><b
 <li>Nhóm Zalo hỏi thêm trong 7 ngày.</li>
 </ul>
 <h3>Hợp với ai</h3>
-<p>Bạn nào đang quay đều và muốn làm nhanh hơn. Nếu bạn chưa đăng clip nào thì cứ dùng bộ miễn phí ở trên, quay thử 10 clip đi đã.</p>
-<h3>Học phí</h3>
-<p><span id="gia"></span>. <span id="lich"></span> Cần ít nhất 5 người thì mình mở, không đủ thì mình hoàn lại toàn bộ. Nếu bạn dùng gói Claude trả phí thì phần đó bạn trả riêng cho Claude.</p>
-<p>Mình không hứa buổi này ra bao nhiêu đơn. Cái đó còn tuỳ sản phẩm và việc bạn quay đều.</p>
-
+<p style="margin-top:6px">Bạn nào đang quay đều và muốn làm nhanh hơn. Nếu bạn chưa đăng clip nào thì cứ dùng bộ miễn phí ở trên, quay thử 10 clip đi đã.</p>
+<h3>Nói trước cho rõ</h3>
+<p style="margin-top:6px">Cần ít nhất 5 người thì mình mở, không đủ thì mình hoàn lại toàn bộ. Nếu bạn dùng gói Claude trả phí thì phần đó bạn trả riêng cho Claude. Mình không hứa buổi này ra bao nhiêu đơn, cái đó còn tuỳ sản phẩm và việc bạn quay đều.</p>
+</div>
+<div class="phieu">
 <form id="dk" novalidate>
 <h3>Đăng ký giữ chỗ</h3>
 <p class="mute">Chưa cần chuyển tiền. Trang này không lưu thông tin của bạn, nó chỉ soạn sẵn tin để bạn gửi Zalo cho mình.</p>
-<label for="ten">Tên của bạn</label><input id="ten" autocomplete="name">
-<label for="nganh">Bạn đang bán ngành hàng gì</label><input id="nganh" placeholder="Ví dụ: đồ gia dụng">
+<label for="ten">Tên của bạn</label><input id="ten" autocomplete="name" aria-describedby="l-ten"><p class="loi" id="l-ten" hidden>Bạn điền tên giúp mình nha.</p>
+<label for="nganh">Bạn đang bán ngành hàng gì</label><input id="nganh" placeholder="Ví dụ: đồ gia dụng" aria-describedby="l-nganh"><p class="loi" id="l-nganh" hidden>Bạn điền ngành hàng giúp mình nha.</p>
 <label for="lau">Bạn làm affiliate bao lâu rồi</label>
-<select id="lau"><option value="">Chọn một mục</option><option>Chưa đăng clip nào</option><option>Dưới 3 tháng</option><option>3 đến 12 tháng</option><option>Trên 1 năm</option></select>
-<label for="ket">Bạn đang kẹt nhất ở khâu nào</label><input id="ket" placeholder="Ví dụ: nghĩ hook mất cả buổi">
-<p id="loi" role="alert" hidden></p>
-<button type="submit">Soạn tin đăng ký</button>
+<select id="lau" aria-describedby="l-lau"><option value="">Chọn một mục</option><option>Chưa đăng clip nào</option><option>Dưới 3 tháng</option><option>3 đến 12 tháng</option><option>Trên 1 năm</option></select><p class="loi" id="l-lau" hidden>Bạn chọn một mục giúp mình nha.</p>
+<label for="ket">Bạn đang kẹt nhất ở khâu nào</label><input id="ket" placeholder="Ví dụ: nghĩ hook mất cả buổi" aria-describedby="l-ket"><p class="loi" id="l-ket" hidden>Bạn viết vài chữ thôi cũng được.</p>
+<button type="submit" class="btn main">Soạn tin đăng ký</button>
 </form>
 <div id="xong" tabindex="-1" hidden>
-<h3>Tin của bạn đây</h3>
-<p>Bấm chép, mở Zalo rồi dán gửi mình. Gửi xong mới tính là đăng ký nha.</p>
-<div class="lenh"><pre id="tin"></pre><button type="button">Chép tin đăng ký</button></div>
-<a class="nut" id="zalo" target="_blank" rel="noopener">Mở Zalo của Quyền</a>
-<p class="mute" style="margin-top:14px">Nếu Zalo không tự mở, bạn tìm số <span id="so"></span>.</p>
+<h3>Còn một bước: gửi tin này cho mình</h3>
+<p class="mute">Bấm chép, mở Zalo rồi dán gửi. Gửi xong mới tính là đăng ký nha.</p>
+<div class="lenh"><pre id="tin"></pre></div>
+<div class="nutx"><button type="button" class="btn main chep">Chép tin đăng ký</button><a class="btn" id="zalo" target="_blank" rel="noopener">Mở Zalo của Quyền <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<p class="mute">Nếu Zalo không tự mở, bạn tìm số <span id="so"></span>.</p>
+<button type="button" class="sua" id="sua">Sửa lại thông tin</button>
 </div>
-</section>
-
-<footer>
-<p>Dùng thử với một món bạn đang định quay nhé. Kẹt ở bước nào thì nhắn mình đúng số của bước đó.</p>
-<p class="mute">Kim Mạnh Quyền. TikTok @_kimmanhquyen_</p>
-</footer>
+</div>
+</div></section>
 </main>
+<footer><div class="wrap">
+<p>Kẹt ở bước nào thì nhắn mình đúng số của bước đó.</p>
+<a href="https://www.tiktok.com/@_kimmanhquyen_">TikTok @_kimmanhquyen_</a>
+</div></footer>
 <script>
 // ANH SỬA Ở ĐÂY
 var CAI_DAT={
-  gia:'990.000đ một người',
-  lich:'',            // ví dụ: 'Buổi đầu: 14h thứ Bảy 09/01, học qua Zoom.'
+  gia:'990.000đ',
+  lich:'',            // ví dụ: 'mỗi người. 14h Chủ nhật 10/01, học qua Google Meet.'
   zalo:'0921559108'
 };
 function $(i){return document.getElementById(i)}
+function all(q){return [].slice.call(document.querySelectorAll(q))}
 $('gia').textContent=CAI_DAT.gia;
-$('lich').textContent=CAI_DAT.lich||'Lịch và chỗ học mình báo qua Zalo trước khi bạn chuyển tiền.';
+$('lich').textContent=CAI_DAT.lich||'mỗi người. Lịch và chỗ học mình báo qua Zalo trước khi bạn chuyển tiền.';
 $('so').textContent=CAI_DAT.zalo;$('zalo').href='https://zalo.me/'+CAI_DAT.zalo;
-$('dk').onsubmit=function(e){
-  e.preventDefault();
-  var o=['ten','nganh','lau','ket'],thieu=o.filter(function(i){var t=!$(i).value.trim();$(i).setAttribute('aria-invalid',t);return t});
-  $('loi').hidden=!thieu.length;
-  if(thieu.length){$('xong').hidden=true;$('loi').textContent='Bạn điền nốt '+thieu.length+' ô còn trống giúp mình nha.';$(thieu[0]).focus();return}
-  $('tin').textContent='Chào Quyền, mình muốn giữ chỗ buổi làm cùng Claude cho affiliate.\nTên: '+$('ten').value.trim()+'\nNgành hàng: '+$('nganh').value.trim()+'\nLàm affiliate: '+$('lau').value+'\nĐang kẹt: '+$('ket').value.trim();
-  $('xong').hidden=false;$('xong').focus();$('xong').scrollIntoView();
-};
-document.querySelectorAll('.lenh').forEach(function(o){
-  var b=o.querySelector('button'),p=o.querySelector('pre'),cu=b.textContent;
-  function bao(t){b.textContent=t;setTimeout(function(){b.textContent=cu},2500)}
+
+// 5 bước: nhớ bước đang làm, để qua Claude dán xong quay lại không bị mất chỗ
+var tabs=all('.tab'),buoc=all('.buoc');
+function luu(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function doc(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function mo(i){
+  buoc.forEach(function(b,n){b.classList.toggle('mo',n===i)});
+  tabs.forEach(function(t,n){if(n===i)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  luu('buoc',i);
+}
+function danhDau(i){tabs[i].classList.add('da');tabs[i].setAttribute('aria-label','Bước '+(i+1)+', '+tabs[i].lastChild.textContent+', đã chép')}
+(doc('da')||'').split('').forEach(function(i){if(tabs[i])danhDau(+i)});
+mo(Math.min(4,Math.max(0,+doc('buoc')||0)));
+tabs.forEach(function(t,i){t.onclick=function(){mo(i)}});
+all('.sang').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;mo(i);$('b'+(i+1)).querySelector('h3').focus({preventScroll:true});document.querySelector('.khung').scrollIntoView()}});
+
+all('.chep').forEach(function(b){
+  var cu=b.textContent,hen,art=b.closest('.buoc'),pre=art?art.querySelector('pre'):$('tin');
+  function bao(t){b.textContent=t;clearTimeout(hen);hen=setTimeout(function(){b.textContent=cu},3000)}
+  function ok(){
+    bao(art?'Đã chép, dán vào Claude nhé':'Đã chép, mở Zalo rồi dán gửi');
+    if(art){var i=buoc.indexOf(art),d=doc('da')||'';if(d.indexOf(i)<0)luu('da',d+i);danhDau(i)}
+  }
   function chon(){
-    var r=document.createRange();r.selectNodeContents(p);
+    var r=document.createRange();r.selectNodeContents(pre);
     var s=getSelection();s.removeAllRanges();s.addRange(r);
-    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
-    if(ok){s.removeAllRanges();bao((o.contains($('tin'))?'Đã chép, mở Zalo rồi dán gửi':'Đã chép, dán vào Claude nhé'))}else bao('Giữ vào phần chữ đã bôi để chép');
+    var x=false;try{x=document.execCommand('copy')}catch(e){}
+    if(x){s.removeAllRanges();ok()}else bao('Giữ vào phần chữ đã bôi để chép');
   }
   b.onclick=function(){
-    if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(p.textContent).then(function(){bao((o.contains($('tin'))?'Đã chép, mở Zalo rồi dán gửi':'Đã chép, dán vào Claude nhé'))},chon);
-    else chon();
+    if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(pre.textContent).then(ok,chon);else chon();
   };
 });
+
+var o=['ten','nganh','lau','ket'];
+function soat(i){var t=!$(i).value.trim();$(i).setAttribute('aria-invalid',t);$('l-'+i).hidden=!t;return t}
+o.forEach(function(i){$(i).addEventListener('input',function(){if($(i).getAttribute('aria-invalid')==='true')soat(i)})});
+$('dk').onsubmit=function(e){
+  e.preventDefault();
+  var thieu=o.filter(soat);
+  if(thieu.length){$(thieu[0]).focus();return}
+  $('tin').textContent='Chào Quyền, mình muốn giữ chỗ buổi làm cùng Claude cho affiliate.\nTên: '+$('ten').value.trim()+'\nNgành hàng: '+$('nganh').value.trim()+'\nLàm affiliate: '+$('lau').value+'\nĐang kẹt: '+$('ket').value.trim();
+  $('dk').hidden=true;$('xong').hidden=false;$('xong').focus({preventScroll:true});document.querySelector('.phieu').scrollIntoView();
+};
+$('sua').onclick=function(){$('xong').hidden=true;$('dk').hidden=false;$('ten').focus()};
 </script>
 </body></html>
