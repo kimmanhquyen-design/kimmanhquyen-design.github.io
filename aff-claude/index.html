@@ -152,7 +152,7 @@ footer a{color:var(--gold2);display:inline-flex;align-items:center;min-height:44
 <h1>5 câu lệnh Claude cho người làm affiliate</h1>
 <p>Từ một sản phẩm ra hook, kịch bản và caption. Bấm chép, dán vào Claude, làm lần lượt từ 1 đến 5.</p>
 <p class="phu">Mình là Quyền, làm affiliate 6 năm. Claude không thay được việc bạn cầm món đồ lên dùng thử đâu. Nó giúp bạn đỡ ngồi nhìn tờ giấy trắng thôi.</p>
-<div class="cta"><a class="btn main" href="#lenh">Lấy 5 câu lệnh miễn phí</a><a class="btn" href="#lop">Buổi làm cùng Quyền</a></div>
+<div class="cta"><a class="btn main" href="#lenh">Lấy 5 câu lệnh miễn phí</a><a class="btn" href="#lop">Buổi học online cùng Quyền</a></div>
 </div></div>
 </header>
 
@@ -254,7 +254,7 @@ Việc 2: soát lại toàn bộ kịch bản và caption, liệt kê:
 - Giá, voucher hay khuyến mãi nào có thể đổi sau khi mình đăng clip
 
 Với mỗi câu có vấn đề, viết lại một câu an toàn hơn.</pre><div class="thanh"><button type="button" class="btn main chep">Chép câu lệnh 5</button></div></div>
-<a class="btn" href="#lop">Xem buổi làm cùng Quyền <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn" href="#lop">Xem buổi học online <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </article>
 </div>
 </div>
@@ -285,8 +285,8 @@ Với mỗi câu có vấn đề, viết lại một câu an toàn hơn.</pre><d
 
 <section class="lop" id="lop"><div class="wrap">
 <div class="mo-ta">
-<h2>Buổi làm cùng Quyền, tối đa 10 người</h2>
-<p>Bạn mang laptop với một sản phẩm đang định quay tới. Mình ngồi làm cùng bạn trong 3 tiếng, cài quy trình lên tài khoản Claude của bạn, theo đúng ngành hàng và cách nói của bạn.</p>
+<h2>Buổi học online cùng Quyền, tối đa 10 người</h2>
+<p>Bạn học online ở nhà, không phải đi đâu. Chuẩn bị sẵn một sản phẩm đang định quay, mình chia sẻ màn hình và hướng dẫn bạn cài quy trình lên tài khoản Claude của bạn, theo đúng ngành hàng và cách nói của bạn.</p>
 <p class="hp"><strong id="gia"></strong><span id="lich"></span></p>
 <h3>Xong buổi bạn có</h3>
 <ul>
@@ -335,7 +335,7 @@ var CAI_DAT={
 function $(i){return document.getElementById(i)}
 function all(q){return [].slice.call(document.querySelectorAll(q))}
 $('gia').textContent=CAI_DAT.gia;
-$('lich').textContent=CAI_DAT.lich||'mỗi người. Lịch và chỗ học mình báo qua Zalo trước khi bạn chuyển tiền.';
+$('lich').textContent=CAI_DAT.lich||'mỗi người. Giờ học, thời lượng và link vào học mình báo qua Zalo trước khi bạn chuyển tiền.';
 $('so').textContent=CAI_DAT.zalo;$('zalo').href='https://zalo.me/'+CAI_DAT.zalo;
 
 // 5 bước: nhớ bước đang làm, để qua Claude dán xong quay lại không bị mất chỗ
@@ -378,7 +378,7 @@ $('dk').onsubmit=function(e){
   e.preventDefault();
   var thieu=o.filter(soat);
   if(thieu.length){$(thieu[0]).focus();return}
-  $('tin').textContent='Chào Quyền, mình muốn giữ chỗ buổi làm cùng Claude cho affiliate.\nTên: '+$('ten').value.trim()+'\nNgành hàng: '+$('nganh').value.trim()+'\nLàm affiliate: '+$('lau').value+'\nĐang kẹt: '+$('ket').value.trim();
+  $('tin').textContent='Chào Quyền, mình muốn giữ chỗ buổi học online Claude cho affiliate.\nTên: '+$('ten').value.trim()+'\nNgành hàng: '+$('nganh').value.trim()+'\nLàm affiliate: '+$('lau').value+'\nĐang kẹt: '+$('ket').value.trim();
   $('dk').hidden=true;$('xong').hidden=false;$('xong').focus({preventScroll:true});document.querySelector('.phieu').scrollIntoView();
 };
 $('sua').onclick=function(){$('xong').hidden=true;$('dk').hidden=false;$('ten').focus()};
