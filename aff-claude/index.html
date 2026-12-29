@@ -306,7 +306,7 @@ Với mỗi câu có vấn đề, viết lại một câu an toàn hơn.</pre><d
 <section class="lop" id="lop"><div class="wrap">
 <div class="mo-ta">
 <img class="logo" src="../img/logo-academy.webp" width="640" height="416" alt="" loading="lazy">
-<h2>Buổi học online cùng Quyền, tối đa 10 người</h2>
+<h2>Buổi học online đầu tiên, 5 chỗ, học xong mới trả</h2>
 <p>Bạn học online ở nhà, không phải đi đâu. Chuẩn bị sẵn một sản phẩm đang định quay, mình chia sẻ màn hình và hướng dẫn bạn cài quy trình lên tài khoản Claude của bạn, theo đúng ngành hàng và cách nói của bạn.</p>
 <p class="hp"><strong id="gia"></strong><span id="lich"></span></p>
 <h3>Xong buổi bạn có</h3>
@@ -318,12 +318,12 @@ Với mỗi câu có vấn đề, viết lại một câu an toàn hơn.</pre><d
 <h3>Hợp với ai</h3>
 <p style="margin-top:6px">Bạn nào đang quay đều và muốn làm nhanh hơn. Nếu bạn chưa đăng clip nào thì cứ dùng bộ miễn phí ở trên, quay thử 10 clip đi đã.</p>
 <h3>Nói trước cho rõ</h3>
-<p style="margin-top:6px">Cần ít nhất 5 người thì mình mở, không đủ thì mình hoàn lại toàn bộ. Nếu bạn dùng gói Claude trả phí thì phần đó bạn trả riêng cho Claude. Mình không hứa buổi này ra bao nhiêu đơn, cái đó còn tuỳ sản phẩm và việc bạn quay đều.</p>
+<p style="margin-top:6px">Đây là buổi đầu nên mình không thu trước đồng nào. Học xong bạn thấy đáng thì trả, thấy không đáng thì thôi, chỉ cần nói mình biết chỗ nào chưa ổn. Nếu bạn dùng gói Claude trả phí thì phần đó bạn trả riêng cho Claude. Mình không hứa buổi này ra bao nhiêu đơn, cái đó còn tuỳ sản phẩm và việc bạn quay đều.</p>
 </div>
 <div class="phieu">
 <form id="dk" novalidate>
 <h3>Đăng ký giữ chỗ</h3>
-<p class="mute">Chưa cần chuyển tiền. Trang này không lưu thông tin của bạn, nó chỉ soạn sẵn tin để bạn gửi Zalo cho mình.</p>
+<p class="mute">Không cần chuyển tiền trước. Trang này không lưu thông tin của bạn, nó chỉ soạn sẵn tin để bạn gửi Zalo cho mình.</p>
 <label for="ten">Tên của bạn</label><input id="ten" autocomplete="name" aria-describedby="l-ten"><p class="loi" id="l-ten" hidden>Bạn điền tên giúp mình nha.</p>
 <label for="nganh">Bạn đang bán ngành hàng gì</label><input id="nganh" placeholder="Ví dụ: đồ gia dụng" aria-describedby="l-nganh"><p class="loi" id="l-nganh" hidden>Bạn điền ngành hàng giúp mình nha.</p>
 <label for="lau">Bạn làm affiliate bao lâu rồi</label>
@@ -351,7 +351,7 @@ Với mỗi câu có vấn đề, viết lại một câu an toàn hơn.</pre><d
 // ANH SỬA Ở ĐÂY
 var CAI_DAT={
   gia:'990.000đ',
-  lich:'',            // ví dụ: 'mỗi người. 14h Chủ nhật 10/01, học qua Google Meet.'
+  lich:'mỗi người, học xong thấy đáng mới trả. Tối Chủ nhật 10/01/2027, giờ và link vào học mình báo qua Zalo.',
   zalo:'0921559108'
 };
 function $(i){return document.getElementById(i)}
@@ -400,7 +400,7 @@ $('dk').onsubmit=function(e){
   e.preventDefault();
   var thieu=o.filter(soat);
   if(thieu.length){$(thieu[0]).focus();return}
-  $('tin').textContent='Chào Quyền, mình muốn giữ chỗ buổi học online Claude cho affiliate.\nTên: '+$('ten').value.trim()+'\nNgành hàng: '+$('nganh').value.trim()+'\nLàm affiliate: '+$('lau').value+'\nĐang kẹt: '+$('ket').value.trim();
+  $('tin').textContent='Chào Quyền, mình muốn giữ chỗ buổi học online Claude cho affiliate tối Chủ nhật 10/01.\nTên: '+$('ten').value.trim()+'\nNgành hàng: '+$('nganh').value.trim()+'\nLàm affiliate: '+$('lau').value+'\nĐang kẹt: '+$('ket').value.trim();
   $('dk').hidden=true;$('xong').hidden=false;$('xong').focus({preventScroll:true});document.querySelector('.phieu').scrollIntoView();
 };
 $('sua').onclick=function(){$('xong').hidden=true;$('dk').hidden=false;$('ten').focus()};
