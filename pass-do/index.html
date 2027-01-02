@@ -323,7 +323,7 @@ const nut=m=>{
 };
 const nhanAnh=m=>{const t=tinh(m);return t.t==="ban"?'<span class="het">Đã bán</span>':t.t&&!t.toi?'<span class="het">Đang có người đặt</span>':""};
 const lop=m=>{const t=tinh(m);return t.t==="ban"?" sold":t.toi?" cua":t.t?" dat":""};
-const the=m=>`<article class="it${lop(m)}"><button type="button" class="ph" data-mo="${esc(m.ma)}" aria-label="Xem ${esc(tenDu(m))}">${hinh(m,'loading="lazy" width="480" height="600"')}${m.size?`<span class="co">${esc(m.size)}</span>`:""}${nhanAnh(m)||`<span class="mac">${tien(m.gia)}</span>`}</button><p class="t">${esc(tenDu(m))}</p><p class="tt">${esc(m.tt)}${m.giaSan?`<br>Giá sàn <s>${tien(m.giaSan)}</s>`:""}</p>${nut(m)}</article>`;
+const the=m=>`<article class="it${lop(m)}"><button type="button" class="ph" data-mo="${esc(m.ma)}" aria-label="Xem ${esc(tenDu(m))}">${hinh(m,'loading="lazy" width="480" height="600"')}${m.size?`<span class="co">${esc(m.size)}</span>`:""}${nhanAnh(m)||`<span class="mac">${tien(m.gia)}</span>`}</button><p class="t">${esc(tenDu(m))}</p><p class="tt">${esc(m.tt)}${m.giaGoc||m.giaSan?`<br>${m.giaGoc?"Giá gốc":"Giá sàn"} <s>${tien(m.giaGoc||m.giaSan)}</s>`:""}</p>${nut(m)}</article>`;
 const hang2=m=>({"":0,giu:0,cho:1,ban:2})[tinh(m).t];
 function ve(){
  const t=fold($("q").value.trim());
@@ -349,7 +349,7 @@ function moMon(ma){
  const m=byMa(ma);if(!m)return;
  $("dMon").dataset.ma=m.ma;
  $("mT").textContent=tenDu(m);
- $("mB").innerHTML=`<div class="gal">${(m.anh||[]).map(a=>`<img src="img/${esc(a)}" alt="${esc(tenDu(m))}">`).join("")}</div><div class="pad"><span class="mac">${tien(m.gia)}</span><dl class="tin">${m.size?`<dt>Size</dt><dd>${esc(m.size)}</dd>`:""}<dt>Tình trạng</dt><dd>${esc(m.tt)}</dd>${m.giaSan?`<dt>Giá sàn</dt><dd><s>${tien(m.giaSan)}</s></dd>`:""}${m.moTa?`<dt>Mô tả</dt><dd>${esc(m.moTa)}</dd>`:""}<dt>Mã món</dt><dd>${esc(m.ma)}</dd></dl>${nhanAnh(m).replace('class="het"','class="nho" style="display:block"')}${nut(m)}<button type="button" class="cp" data-link="${esc(m.ma)}" style="width:100%;margin-top:10px">Copy link món này</button></div>`;dem();
+ $("mB").innerHTML=`<div class="gal">${(m.anh||[]).map(a=>`<img src="img/${esc(a)}" alt="${esc(tenDu(m))}">`).join("")}</div><div class="pad"><span class="mac">${tien(m.gia)}</span><dl class="tin">${m.size?`<dt>Size</dt><dd>${esc(m.size)}</dd>`:""}<dt>Tình trạng</dt><dd>${esc(m.tt)}</dd>${m.giaGoc||m.giaSan?`<dt>${m.giaGoc?"Giá gốc":"Giá sàn"}</dt><dd><s>${tien(m.giaGoc||m.giaSan)}</s></dd>`:""}${m.moTa?`<dt>Mô tả</dt><dd>${esc(m.moTa)}</dd>`:""}<dt>Mã món</dt><dd>${esc(m.ma)}</dd></dl>${nhanAnh(m).replace('class="het"','class="nho" style="display:block"')}${nut(m)}<button type="button" class="cp" data-link="${esc(m.ma)}" style="width:100%;margin-top:10px">Copy link món này</button></div>`;dem();
  if(!$("dMon").open)$("dMon").showModal();
 }
 const dongTien=()=>`<div class="sum"><span>Tiền đồ</span><span>${tien(hang())}</span></div><div class="sum"><span>Phí ship</span><span>${C.phiShip===null?"Chưa chốt":C.phiShip?tien(C.phiShip):"Miễn phí"}</span></div><div class="sum all"><span>Chuyển khoản</span><span>${tien(tong())}</span></div>`;

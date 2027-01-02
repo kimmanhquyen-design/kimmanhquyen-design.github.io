@@ -12,7 +12,7 @@ const CAI_DAT = {
 
 // ===== ĐỒ ĐANG PASS =====
 // ma: mã món, giày dép đánh G1, G2..., đồ gia dụng D1, D2... (không có size thì để size:"") · nhom: giay / khoac / da / len / polo / gio / quan / phu / mypham / dientu / giadung · gia: tính bằng đồng
-// giaSan: giá đang bán trên sàn, tính bằng đồng (không bắt buộc)
+// giaSan: giá đang bán trên sàn · giaGoc: giá gốc in trên tem; tính bằng đồng, không bắt buộc, có giaGoc thì hiện giaGoc
 // moTa: ghi thêm vết lỗi, số đo nếu có, ví dụ moTa:"Sờn nhẹ ở cổ tay" (không bắt buộc)
 // tt: tình trạng · anh: một hoặc nhiều ảnh trong thư mục img · ban: true = đã bán
 const MON = [
@@ -122,5 +122,6 @@ const MON = [
   {ma:"D86", ten:"Combo 2 chai xịt thơm toàn thân nam Neutral Men 50ml", hang:"Themenco", nhom:"mypham", size:"", gia:20000, tt:"Nguyên seal, đủ 2 chai", moTa:"Giá cho cả 2 chai, không bán lẻ. Xịt khử mùi toàn thân hương nước hoa cho nam, mỗi chai 50ml một mùi: Boss (đỏ) và Hunter (tím). Lắc đều trước khi xịt.", anh:["d86-1.jpg", "d86-2.jpg", "d86-3.jpg"]},
   {ma:"D87", ten:"Body mist nữ có nhũ Baddie Barbie 150ml", hang:"Bodymiss", nhom:"mypham", size:"", gia:15000, tt:"Chai còn gần đầy, không có hộp", moTa:"Xịt thơm toàn thân cho nữ, chai 150ml màu hồng có nhũ lấp lánh. Lắc đều trước khi xịt, hạn chế xịt thẳng lên quần áo và trang sức.", anh:["d87-1.jpg", "d87-2.jpg", "d87-3.jpg"]},
   {ma:"D88", ten:"Kem diếp cá dưỡng da 50g", hang:"Luxmom", nhom:"mypham", size:"", gia:10000, tt:"Đã mở dùng thử để review, còn hộp", moTa:"Kem dưỡng da mặt chiết xuất diếp cá, hũ 50g nắp vân gỗ. Theo thông tin trên hộp: dưỡng ẩm, làm mềm và làm dịu da, ngày dùng 1-2 lần.", anh:["d88-1.jpg", "d88-2.jpg", "d88-3.jpg", "d88-4.jpg"]},
-  {ma:"D89", ten:"Nước hoa nam Very Secret Emotion V.S.E", hang:"Sellion Parfums", nhom:"mypham", size:"", gia:30000, tt:"Còn nguyên hộp, hộp hơi sờn góc", moTa:"Nước hoa nam dạng xịt (Eau de Parfum), vỏ hộp ghi 100ml. Chai thủy tinh màu xanh dương, nắp kim loại khía vân.", anh:["d89-1.jpg", "d89-2.jpg", "d89-3.jpg"]}
+  {ma:"D89", ten:"Nước hoa nam Very Secret Emotion V.S.E", hang:"Sellion Parfums", nhom:"mypham", size:"", gia:30000, tt:"Còn nguyên hộp, hộp hơi sờn góc", moTa:"Nước hoa nam dạng xịt (Eau de Parfum), vỏ hộp ghi 100ml. Chai thủy tinh màu xanh dương, nắp kim loại khía vân.", anh:["d89-1.jpg", "d89-2.jpg", "d89-3.jpg"]},
+  {ma:"D90", ten:"Ví da thật nam LV13 màu đen", hang:"Lecos", nhom:"phu", size:"", gia:300000, giaGoc:1550000, tt:"Còn nguyên tem mác, đủ hộp và túi quà", moTa:"Ví gập da thật (theo tem hãng), 11,5 x 9,5 x 2 cm, có nhiều ngăn thẻ và ô kính để giấy tờ. Kèm hộp cứng, túi vải và túi giấy có nơ, hợp làm quà tặng. Mặt hộp có vết xước nhẹ.", anh:["d90-1.jpg", "d90-2.jpg", "d90-3.jpg", "d90-4.jpg"]}
 ];
