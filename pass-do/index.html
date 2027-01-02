@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quyền Pass Đồ</title>
 <meta name="theme-color" content="#121212">
-<meta name="description" content="Đồ Kim Mạnh Quyền nhận về quay review, giờ pass lại. Mỗi món chỉ có một cái.">
+<meta name="description" content="Đồ Kim Mạnh Quyền nhận về quay review, giờ pass lại. Hầu hết chỉ có một cái.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
@@ -162,6 +162,9 @@ dialog::backdrop{background:#000000b8}
 .rows li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ke)}
 .rows img{width:46px;height:58px;object-fit:cover;flex:none}
 .rows div{flex:1;line-height:1.35}.rows small{display:block;color:var(--mo);font-size:14px}
+.sl{display:flex;align-items:center;gap:4px;margin-top:4px}
+.sl button{width:44px;height:44px;border:1.5px solid #5a5a5a;border-radius:10px;background:none;font-size:20px;line-height:1}
+.sl button:disabled{opacity:.35}.sl b{min-width:34px;text-align:center}
 .sum{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .sum.all{font-size:20px;font-weight:700}.sum.all span+span{color:var(--gia)}
 dialog label{display:block;font-weight:600;font-size:15px;margin-top:14px}
@@ -257,7 +260,7 @@ dialog select:disabled{opacity:.55}
 const $=i=>document.getElementById(i),C=CAI_DAT;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase();
-const NH={giay:"Giày dép",khoac:"Áo khoác",da:"Áo da",len:"Áo len",da2:"Áo dạ",polo:"Áo thun & polo",trong:"Nỉ & giữ nhiệt",gio:"Đồ gió & phượt",quan:"Quần & set nỉ",phu:"Phụ kiện",mypham:"Mỹ phẩm",dientu:"Đồ điện tử",giadung:"Đồ gia dụng"};
+const NH={giay:"Giày dép",khoac:"Áo khoác",da:"Áo da",len:"Áo len",da2:"Áo dạ",polo:"Áo thun & polo",sach:"Sổ tay",trong:"Nỉ & giữ nhiệt",gio:"Đồ gió & phượt",quan:"Quần & set nỉ",phu:"Phụ kiện",mypham:"Mỹ phẩm",dientu:"Đồ điện tử",giadung:"Đồ gia dụng"};
 const tien=n=>n.toLocaleString("vi-VN")+"₫";
 const tenDu=m=>m.ten+(m.hang?" "+m.hang:"");
 const byMa=x=>MON.find(m=>m.ma.toLowerCase()===String(x).toLowerCase());
@@ -277,10 +280,14 @@ let chuoi=Promise.resolve(),ban=0;
 function goi(viec,ma=[]){ban++;const p=chuoi.then(()=>goiThang(viec,ma)).then(d=>{nhan(d.mon);return d}).finally(()=>ban--);chuoi=p.catch(()=>{});return p}
 const tinh=m=>m.ban?{t:"ban"}:tr[m.ma]||{t:""};
 const conBan=()=>MON.filter(m=>tinh(m).t!=="ban");
+// món có sl (nhiều cái) thì không khoá của ai, số lượng khách chọn nhớ trên máy khách; hết hàng thì đánh "Đã bán" trong Sheet
+const SL_MAX=20,so=C.banNhap?{}:kho.get("pd-so",{}),slCua=m=>m.sl?Math.min(so[m.ma]||1,m.sl,SL_MAX):1,luuSo=()=>kho.set("pd-so",so);
+function gopSo(){for(const m of MON)if(m.sl&&tr[m.ma]?.t!=="ban"){if(so[m.ma])tr[m.ma]={t:"giu",toi:1,han:Infinity};else delete tr[m.ma]}}
+const giuChung=ds=>ds.filter(x=>!byMa(x).sl);
 let dau="";
 function nhan(mon){
  for(const k in mon)if(mon[k].con)mon[k].han=Date.now()+mon[k].con*1000;
- tr=mon;capNhat();
+ tr=mon;gopSo();capNhat();
 }
 function capNhat(){
  const bay=Date.now();
@@ -296,23 +303,23 @@ const phut=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+"
 const hanGio=()=>Math.min(...gio.map(x=>tr[x].han));
 function dem(){
  for(const e of document.querySelectorAll("[data-dem]")){const t=tr[e.dataset.dem];if(t?.han)e.textContent=phut(t.han-Date.now())}
- if(gio.length)$("cH").textContent=phut(hanGio()-Date.now());
+ if(gio.length&&$("cH"))$("cH").textContent=phut(hanGio()-Date.now());
  if(donCK&&!daGui){
   const con=donCK.every(x=>gio.includes(x));
   $("qr").hidden=$("bank").hidden=!con;
-  $("han").textContent=con?"Đang giữ cho bạn thêm "+phut(hanGio()-Date.now()):"Đã hết 5 phút giữ chỗ, bạn khoan chuyển khoản. Nếu lỡ chuyển rồi thì bấm nút gửi đơn bên dưới để mình kiểm tra.";
+  $("han").textContent=con?hanGio()===Infinity?"Bạn chuyển khoản xong thì bấm gửi đơn bên dưới nhé.":"Đang giữ cho bạn thêm "+phut(hanGio()-Date.now()):"Đã hết 5 phút giữ chỗ, bạn khoan chuyển khoản. Nếu lỡ chuyển rồi thì bấm nút gửi đơn bên dưới để mình kiểm tra.";
  }
 }
 let daGui=false;
 setInterval(()=>{if(Object.values(tr).some(t=>t.t==="giu"&&t.han<=Date.now()))capNhat();else dem()},1000);
 const hoi=()=>{if(!document.hidden&&!ban)goi("xem").catch(()=>{})};
 setInterval(hoi,15000);document.addEventListener("visibilitychange",hoi);
-const chon=()=>(donCK||gio).map(byMa),hang=()=>chon().reduce((s,m)=>s+m.gia,0),tong=()=>hang()+(C.phiShip||0);
+const chon=()=>(donCK||gio).map(byMa),hang=()=>chon().reduce((s,m)=>s+m.gia*slCua(m),0),tong=()=>hang()+(C.phiShip||0);
 
 $("nhap").hidden=!C.banNhap;
 const mocTreo='<svg viewBox="0 0 160 74" fill="none" stroke="#f6f6f6" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M80 50V39c0-5 12-8 12-20a12 13 0 0 0-24-1"/><path d="M26 53h108" stroke-width="5"/><path d="M36 52v15M124 52v15" stroke-width="9" stroke-linecap="butt"/></svg>';
 const veSao=()=>{
- const con=conBan().length;$("con").textContent=con?`Còn ${con} món, mỗi món chỉ có một cái.`:"Hiện đã bán hết, bạn quay lại sau nhé.";
+ const con=conBan().length;$("con").textContent=con?`Còn ${con} món, hầu hết chỉ có một cái.`:"Hiện đã bán hết, bạn quay lại sau nhé.";
  // chỉ treo món còn mua được
  const r=MON.filter(m=>{const t=tinh(m);return !t.t||(t.t==="giu"&&t.toi)}).slice(0,10);
  $("sao").innerHTML=r.map((m,i)=>`<button type="button" class="moc" style="--i:${i}" data-mo="${esc(m.ma)}" aria-label="Xem ${esc(tenDu(m))}, ${tien(m.gia)}">${mocTreo}${hinh(m,'width="480" height="600"')}<span class="mac">${tien(m.gia)}</span></button>`).join("");
@@ -328,7 +335,7 @@ const nut=m=>{
  if(C.banNhap)return `<span class="buy">Sắp mở bán</span>`; // chưa nhận đơn thì không cho giữ chỗ
  if(t.t==="cho")return `<span class="buy khoa">${t.toi?"Bạn đã đặt":"Chờ chốt đơn"}</span>`;
  if(t.t==="giu"&&!t.toi)return `<span class="buy">Chờ <span class="dem" data-dem="${x}"></span></span>`;
- return `<button type="button" class="buy add" data-add="${x}" aria-pressed="${!!t.toi}" aria-label="${t.toi?"Bỏ chọn":"Chọn mua"} ${ten}">${t.toi?`Đang giữ <span class="dem" data-dem="${x}"></span>`:"Chọn mua"}</button>`;
+ return `<button type="button" class="buy add" data-add="${x}" aria-pressed="${!!t.toi}" aria-label="${t.toi?"Bỏ chọn":"Chọn mua"} ${ten}">${t.toi&&m.sl?"Đã chọn":t.toi?`Đang giữ <span class="dem" data-dem="${x}"></span>`:"Chọn mua"}</button>`;
 };
 const nhanAnh=m=>{const t=tinh(m);return t.t==="ban"?'<span class="het">Đã bán</span>':t.t&&!t.toi?'<span class="het">Đang có người đặt</span>':""};
 const lop=m=>{const t=tinh(m);return t.t==="ban"?" sold":t.toi?" cua":t.t?" dat":""};
@@ -345,11 +352,12 @@ function ve(){
 }
 function veGio(){
  $("cart").hidden=!gio.length;document.body.classList.toggle("has",gio.length>0);
- $("cT").textContent=tien(gio.reduce((s,x)=>s+byMa(x).gia,0));$("cN").innerHTML=gio.length+' món, giữ thêm <b id="cH"></b>';if(gio.length)$("cH").textContent=phut(hanGio()-Date.now());
+ $("cT").textContent=tien(gio.reduce((s,x)=>s+byMa(x).gia*slCua(byMa(x)),0));$("cN").innerHTML=gio.reduce((s,x)=>s+slCua(byMa(x)),0)+" món"+(gio.length&&hanGio()<Infinity?', giữ thêm <b id="cH"></b>':"");if($("cH"))$("cH").textContent=phut(hanGio()-Date.now());
 }
 async function doi(ma){
  const bo=gio.includes(ma);
- if(!bo&&gio.length>=TOI_DA)return bao("Mỗi lần giữ tối đa "+TOI_DA+" món");
+ if(byMa(ma).sl){if(bo){delete so[ma];boTay.add(ma)}else so[ma]=1;luuSo();gopSo();return capNhat()}
+ if(!bo&&giuChung(gio).length>=TOI_DA)return bao("Mỗi lần giữ tối đa "+TOI_DA+" món");
  for(const b of document.querySelectorAll("[data-add]"))if(b.dataset.add===ma){b.disabled=true;if(!bo)b.textContent="Đang giữ…"}
  if(bo)boTay.add(ma);
  try{const d=await goi(bo?"bo":"giu",[ma]);if(d.loi.length)bao("Món này vừa có người đặt trước bạn")}
@@ -364,7 +372,7 @@ function moMon(ma){
 }
 const dongTien=()=>`<div class="sum"><span>Tiền đồ</span><span>${tien(hang())}</span></div><div class="sum"><span>Phí ship</span><span>${C.phiShip===null?"Chưa chốt":C.phiShip?tien(C.phiShip):"Miễn phí"}</span></div><div class="sum all"><span>Chuyển khoản</span><span>${tien(tong())}</span></div>`;
 function veDon(){
- $("rows").innerHTML=chon().map(m=>`<li>${hinh(m)}<div>${esc(tenDu(m))}<small>${m.size?`Size ${esc(m.size)} · `:""}${tien(m.gia)}</small></div><button type="button" class="x" data-bo="${esc(m.ma)}" aria-label="Bỏ ${esc(tenDu(m))}">×</button></li>`).join("");
+ $("rows").innerHTML=chon().map(m=>`<li>${hinh(m)}<div>${esc(tenDu(m))}<small>${m.size?`Size ${esc(m.size)} · `:""}${tien(m.gia)}</small>${m.sl?`<span class="sl"><button type="button" data-sl="${esc(m.ma)}" data-n="-1" aria-label="Bớt một" ${slCua(m)<2?"disabled":""}>−</button><b aria-live="polite">${slCua(m)}</b><button type="button" data-sl="${esc(m.ma)}" data-n="1" aria-label="Thêm một" ${slCua(m)>=Math.min(m.sl,SL_MAX)?"disabled":""}>+</button></span>`:""}</div><button type="button" class="x" data-bo="${esc(m.ma)}" aria-label="Bỏ ${esc(tenDu(m))}">×</button></li>`).join("");
  $("sum1").innerHTML=dongTien();
 }
 const buoc=n=>{$("f1").hidden=n!==1;$("f2").hidden=n!==2;$("dT").textContent=n===1?"Đơn của bạn":"Chuyển khoản "+tien(tong());$("dDon").scrollTop=0};
@@ -387,7 +395,7 @@ function veCK(){
   catch{$("qr").innerHTML="<p>Không tạo được mã QR. Bạn chuyển theo số tài khoản bên dưới.</p>"}
  }else $("qr").innerHTML="<p>Mã QR hiện ở đây khi đã điền số tài khoản.</p>";
  $("bank").innerHTML=[["Ngân hàng",C.nganHang],["Số tài khoản",C.soTaiKhoan,1],["Chủ tài khoản",C.chuTaiKhoan],["Số tiền",tien(tong()),String(tong())],["Nội dung chuyển khoản",nd,1]].map(([k,v,c])=>`<div class="kv"><div><small>${k}</small><b>${v?esc(v):"Chưa điền"}</b></div>${c&&v?`<button type="button" class="cp" data-c="${esc(c===1?v:c)}" aria-label="Copy ${k.toLowerCase()}">Copy</button>`:""}</div>`).join("");
- donChu=["ĐƠN PASS ĐỒ",...chon().map(m=>`- ${m.ma} ${tenDu(m)}${m.size?", size "+m.size:""}: ${tien(m.gia)}`),...(C.phiShip===null?[]:["Phí ship: "+tien(C.phiShip)]),"Đã chuyển khoản: "+tien(tong()),"Nội dung CK: "+nd,"","Người nhận: "+$("ten").value.trim(),"SĐT: "+soDT(),"Địa chỉ: "+diaChi()].join("\n");
+ donChu=["ĐƠN PASS ĐỒ",...chon().map(m=>`- ${m.ma} ${tenDu(m)}${m.size?", size "+m.size:""}${m.sl?" x"+slCua(m):""}: ${tien(m.gia*slCua(m))}`),...(C.phiShip===null?[]:["Phí ship: "+tien(C.phiShip)]),"Đã chuyển khoản: "+tien(tong()),"Nội dung CK: "+nd,"","Người nhận: "+$("ten").value.trim(),"SĐT: "+soDT(),"Địa chỉ: "+diaChi()].join("\n");
  if(C.zalo)$("send").href="https://zalo.me/"+C.zalo;else $("send").removeAttribute("href");
 }
 let tt;
@@ -413,6 +421,7 @@ document.addEventListener("click",e=>{
  else if(d.add)doi(d.add);
  else if(d.mo)moMon(d.mo);
  else if(d.bo)doi(d.bo)
+ else if(d.sl){so[d.sl]=Math.max(1,slCua(byMa(d.sl))+ +d.n);luuSo();veDon();veGio();$("rows").querySelector(`[data-sl="${d.sl}"][data-n="${d.n}"]:enabled`)?.focus()}
  else if(d.link)copy(location.href.split("#")[0]+"#"+d.link.toLowerCase(),"Đã copy link món này");
  else if(d.c)copy(d.c,"Đã copy");
  else if(d.s){co=co===d.s?"":d.s;ve();len()}
@@ -436,7 +445,7 @@ $("f1").addEventListener("submit",async e=>{
  if(loi){$("err").textContent=loi[1];$(loi[0]).focus();return}
  const n=$("f1").querySelector(".pri");n.disabled=true;
  try{
-  const d=await goi("ck",[...gio]);
+  const d=await goi("ck",giuChung(gio));
   if(d.loi.length||!gio.length){$("err").hidden=false;$("err").textContent="Có món vừa bị người khác đặt mất. Bạn xem lại đơn nhé.";return}
   donCK=[...gio];daGui=false;$("send").hidden=false;$("back").hidden=false;veCK();buoc(2);dem();
  }catch{$("err").hidden=false;$("err").textContent="Mạng yếu, chưa giữ được chỗ. Bạn bấm lại nhé."}
@@ -447,7 +456,8 @@ $("send").addEventListener("click",async()=>{
  if(daGui||!donCK)return;
  const ma=[...donCK];daGui=true;
  try{
-  const d=await goi("chot",ma);
+  const d=await goi("chot",giuChung(ma));
+  for(const x of ma)delete so[x];luuSo();gopSo();capNhat();
   $("qr").hidden=$("bank").hidden=$("back").hidden=true;
   $("han").textContent=d.loi.length?"Món "+d.loi.map(x=>tenDu(byMa(x))).join(", ")+" đã có người khác đặt trước khi bạn gửi đơn. Bạn nhắn Zalo để mình hoàn tiền món này.":"Đã giữ món cho bạn. Dán đơn vào Zalo kèm ảnh chuyển khoản. Mình nhận được tiền là đơn thành công và gửi hàng đi.";
  }catch{daGui=false;bao("Mạng yếu, bạn bấm gửi đơn lại nhé")}
